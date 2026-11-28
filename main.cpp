@@ -5,7 +5,7 @@
 #include <cctype>
 #include <limits>
 #include <algorithm>
-
+ //FIX THE INPUTING SYSTEMS 
 using namespace std;
 
 //pre-declared a function, it does exists down bellow
@@ -126,20 +126,45 @@ cout<<"Wich system evaluating you prefer to use?"<< endl;
 cout<< "For 1-10 write A. For 1-100 write B"<< endl;
   
 char anwer;
+
 cin>> anwer;
+
+while(cin.fail() || answer != 'a' && answer !='A' && asnwer !='b' 
+&& answer !='B'){
+    cin.erase()
+    cin.ignore(numericlimits<streamsize>::max(),'\n');
+cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
+cin>>answer; //now its of correct data type  
+}
+
 if(anwer=='A' || anwer=='a'){
 maxlimit=10; 
 }
 else if(anwer=='B' || anwer=='b'){
-maxlimit=100;}
+maxlimit=100;}     
+
+
+
 else {
+     try ( )
+
     cerr<<"[Invalid evaluating system]";
     return 1;
 }
+//FIXING THE INPUTTING STREAM
+//THE USER HAS TO HAVE THE ABILITY OF REINPUTTING THE ASNWER
+//try mechanism 
+
+
+
+
+
+
+
 int score;
 int employecount=0; 
 
-cout<<" Enter, how many employes do you want to evaluate? ";
+cout<<" Enter, how many employees do you want to evaluate? ";
 cin>>employecount;
 checkuserinput(employecount);
 vector<int> emplscore (employecount);

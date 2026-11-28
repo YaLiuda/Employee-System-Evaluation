@@ -1,0 +1,4 @@
+[Employees score results...]--Maximum score: --67
+--Minimum score: --14
+--Average score: --42
+--Employes whose score is more than average-- 2

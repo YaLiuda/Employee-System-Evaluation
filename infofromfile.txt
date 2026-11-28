@@ -1,1 +1,3 @@
 [INFO] User logged in.
+[INFO] Application started successfully.
+[INFO] User logged in.
