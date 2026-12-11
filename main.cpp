@@ -125,17 +125,19 @@ int maxlimit=10;
 cout<<"Wich system evaluating you prefer to use?"<< endl;
 cout<< "For 1-10 write A. For 1-100 write B"<< endl;
   
-char anwer;
+/*SCENARIO 1
+(then the data type of a vaiable is char ---> no need for the cin fail function) 
 
-cin>> anwer;
 
-while(cin.fail() || answer != 'a' && answer !='A' && asnwer !='b' 
-&& answer !='B'){
-    cin.erase()
-    cin.ignore(numericlimits<streamsize>::max(),'\n');
-cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
-cin>>answer; //now its of correct data type  
-}
+
+cin>>anwer;
+while(anwer!='a' && anwer != 'A' && anwer != 'B' && anwer != 'b'){
+try{ 
+throw runtime_error ("User's input is invalid");}
+catch (const & exception err){
+cerr<<err.what()<<endl;
+} cin>>anwer;} 
+
 
 if(anwer=='A' || anwer=='a'){
 maxlimit=10; 
@@ -144,20 +146,26 @@ else if(anwer=='B' || anwer=='b'){
 maxlimit=100;}     
 
 
+//if i write here ||, subsequently if the one of them is gonna be or true || true OR true||false  -> 
+//  TRUE WILL BE RETURNED, THE LOOP WILL CONTINUE RUNNING. BUT USING &&, IF ONE OF THEM IS TRUE, */
 
-else {
-     try ( )
 
-    cerr<<"[Invalid evaluating system]";
-    return 1;
+int anwer;
+cin>> anwer;
+
+while(cin.fail() || anwer != 'a' && anwer !='A' && anwer !='b' 
+&& anwer !='B'){
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(),'\n');
+cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
+cin>>anwer; //now its of correct data type  
 }
-//FIXING THE INPUTTING STREAM
-//THE USER HAS TO HAVE THE ABILITY OF REINPUTTING THE ASNWER
-//try mechanism 
 
-
-
-
+if(anwer=='A' || anwer=='a'){
+maxlimit=10; 
+}
+else if(anwer=='B' || anwer=='b'){
+maxlimit=100;}     
 
 
 
@@ -169,9 +177,8 @@ cin>>employecount;
 checkuserinput(employecount);
 vector<int> emplscore (employecount);
 
-int inter =0 ; //the amoun tof 
+int inter =0 ; 
 
- 
 for(int i=0; i<emplscore.size(); i++) {
 cout<<"Input the score for: "<<i+1<<" employee.";
 
@@ -189,22 +196,16 @@ emplscore[i] = score; }
 sort (emplscore.begin(), emplscore.end(), greater{});
 //by using the sort algorith i sorted all the elements fromt he greates to lowest
 
-
-
+//created a 3 top list 
 
 ofstream lead ("leaderboard.txt");
-
-
 if (!lead.is_open()) {
     cerr << "--FAILED TO OPEN A FILE, TO INSERT THE LEADERBOARD RESULTS--";
     return 1;
-
 } else { 
-int counter =0; //crated a counter to cont through how many values we alredy passed thrugh, to stop
-
+int counter =0; 
 lead<<"The TOP 3 scores leaders:"<<endl;
-//THERE IS NO NEED FO RAPPEND MODE, SINCE WE HADN'T OPENED ALREDY EXISTING FILE
-// OR WE HADN'T CLOSED IT EARLIER.
+
 for(int &x : emplscore){ 
 counter++; 
 
@@ -212,6 +213,30 @@ lead<< counter << ". " << x <<endl;//used the counter to showcase the place like
 if(counter==3){ 
     break;}}
 lead.close();}
+
+
+//score finder + how many employees has it 
+
+cout<<"What score are you searching for? "<< endl;
+int findscore;
+
+cin>>findscore;
+findscore = checkuserinput(findscore); //we would use the at funcion in case if we would try to access the users, by using the index based system
+auto it = find(emplscore.begin(), emplscore.endl(), findscore);
+
+
+if vector != .emty();
+auto finder = find(emplscore.begin(), emplscpre.en(), ) 
+returning it we hav eto check if it doesnt equal to end 
+--> cout the value -> which employeee does it has 
+
+
+
+
+
+
+
+
 
 
 
