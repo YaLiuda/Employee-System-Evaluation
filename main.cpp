@@ -196,8 +196,10 @@ emplscore[i] = score; }
 sort (emplscore.begin(), emplscore.end(), greater{});
 //by using the sort algorith i sorted all the elements fromt he greates to lowest
 
-//created a 3 top list 
 
+
+
+//created a 3 top list 
 ofstream lead ("leaderboard.txt");
 if (!lead.is_open()) {
     cerr << "--FAILED TO OPEN A FILE, TO INSERT THE LEADERBOARD RESULTS--";
@@ -213,23 +215,69 @@ lead<< counter << ". " << x <<endl;//used the counter to showcase the place like
 if(counter==3){ 
     break;}}
 lead.close();}
+//created a 3 top list 
 
 
-//score finder + how many employees has it 
-
-cout<<"What score are you searching for? "<< endl;
-int findscore;
-
-cin>>findscore;
-findscore = checkuserinput(findscore); //we would use the at funcion in case if we would try to access the users, by using the index based system
-auto it = find(emplscore.begin(), emplscore.endl(), findscore);
 
 
+
+//value finder
+cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
+int cont;
+cin>>cont;
+cont= checkdatatypes(cont); 
+if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to be int 
+ else if (cont == 1){
+
+    do{ //EXPLAIN WHY WE USED DO-WHILE
+ cout<<"What value are you looking for?"<<endl;
+ int findscore;
+ cin>>findscore;
+ findscore = checkuserinput(findscore);
+ auto it = find(emplscore.begin(), emplscore.end(), findscore);
+ 
+  if (it != emplscore.end()){
+cout<<"the value was successfully encountered -> "<< *it<< endl;
+cout<< "This score belongs to the user with this index " << it - emplscore.begin()<<endl; 
+} else {
+cerr<<"No value encountered"<< endl;
+ }
+ //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP ->
+ char continuar;
+
+} while 
+
+
+
+
+
+
+ }
+//MOVE IT ABOVE
+int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
+    while(cin.fail()){
+cerr<<"INVALID DATA TYPE, INSERT NEW VALUE "<<endl;
+cin.clear();
+cin.ignore(numeric_limits<streamsize>::max,'\n');
+cin>>data;
+    }
+} // MOVE IT ABOVE
+ 
+
+
+
+
+
+
+//in this case we have to check if iterator doesn't equal to the end function ( which has to return iterator pointing ot the past the end position, like a step further
+//than the last element
+
+/*
 if vector != .emty();
 auto finder = find(emplscore.begin(), emplscpre.en(), ) 
 returning it we hav eto check if it doesnt equal to end 
 --> cout the value -> which employeee does it has 
-
+*/
 
 
 
