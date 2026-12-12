@@ -11,6 +11,16 @@ using namespace std;
 //pre-declared a function, it does exists down bellow
 void checkforLOG();
 
+int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
+    while(cin.fail()){
+cerr<<"INVALID DATA TYPE, INSERT NEW VALUE "<<endl;
+cin.clear();
+cin.ignore(numeric_limits<streamsize>::max,'\n');
+cin>>data;
+    }
+}
+
+
 int checkuserinput (int check){
 while (check <1 || cin.fail()){
 cerr<<"The inputed amount is invalid"<<endl;
@@ -219,9 +229,11 @@ lead.close();}
 
 
 
-
-
+//-----------------------------------------------------------------------------------------------
 //value finder
+ //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP -> just ask after the if and else statements
+
+
 cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
 int cont;
 cin>>cont;
@@ -229,7 +241,13 @@ cont= checkdatatypes(cont);
 if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to be int 
  else if (cont == 1){
 
-    do{ //EXPLAIN WHY WE USED DO-WHILE
+
+//FIRST SCENARIO WITH DO-WHILE 
+//EXPLAIN WHY WE USED DO-WHILE-
+
+    do{ 
+char continueornot = 'y'; 
+
  cout<<"What value are you looking for?"<<endl;
  int findscore;
  cin>>findscore;
@@ -238,31 +256,23 @@ if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to 
  
   if (it != emplscore.end()){
 cout<<"the value was successfully encountered -> "<< *it<< endl;
-cout<< "This score belongs to the user with this index " << it - emplscore.begin()<<endl; 
-} else {
-cerr<<"No value encountered"<< endl;
- }
- //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP ->
- char continuar;
-
-} while 
-
-
-
-
-
-
- }
-//MOVE IT ABOVE
-int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
-    while(cin.fail()){
-cerr<<"INVALID DATA TYPE, INSERT NEW VALUE "<<endl;
-cin.clear();
-cin.ignore(numeric_limits<streamsize>::max,'\n');
-cin>>data;
-    }
-} // MOVE IT ABOVE
+cout<< "This score belongs to the user with this index -> " << it - emplscore.begin()<<endl; 
+} 
+else {
+cerr<<"No value encountered"<< endl;}
  
+  cout<<"Do you want to look for another value (write y/n)? "<<endl;
+ cin>>continueornot;
+ //no need for a check for y or n, since the do while loop, WILL continue going only with y OR Y, n or c doesn't matter, it will stop
+    } while (continueornot == 'y' || continueornot == 'Y'); 
+
+
+
+
+
+
+ }
+
 
 
 
