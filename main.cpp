@@ -15,10 +15,10 @@ int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE
     while(cin.fail()){
 cerr<<"INVALID DATA TYPE, INSERT NEW VALUE "<<endl;
 cin.clear();
-cin.ignore(numeric_limits<streamsize>::max,'\n');
-cin>>data;
-    }
-}
+cin.ignore(numeric_limits<streamsize>::max(),'\n');
+cin>>data;} 
+return data;
+} //} cannot be there, since overwise we will return this value constantly
 
 
 int checkuserinput (int check){
@@ -106,6 +106,7 @@ checkforLOG();
 
 void checkforLOG(){
 ifstream checkingforlog("server.log");
+
 if(checkingforlog.is_open()){
     string loginfo;
 while(getline(checkingforlog, loginfo)){
@@ -118,7 +119,9 @@ thus writing to a file sentence where the info keyword is we use the loginfo var
 /* its like being able to actually output the sentence where the word what we are looking for locates is by outputting
 the entire line where it was founded and the presence of index position confirmed it*/   
 
-ofstream allinfo ("infofromfile.txt", ios::app);
+
+ofstream allinfo ("infofromfile.txt", ios::app); ///СРУСЛЛЛЛЛЛЛЛЛЛCHECKKKK
+
         if(!allinfo.is_open()){
             cerr<<"[FILE FAILED TO OPEN]";
         return ;
@@ -139,7 +142,7 @@ cout<< "For 1-10 write A. For 1-100 write B"<< endl;
 (then the data type of a vaiable is char ---> no need for the cin fail function) 
 
 
-
+char anser;
 cin>>anwer;
 while(anwer!='a' && anwer != 'A' && anwer != 'B' && anwer != 'b'){
 try{ 
@@ -160,7 +163,7 @@ maxlimit=100;}
 //  TRUE WILL BE RETURNED, THE LOOP WILL CONTINUE RUNNING. BUT USING &&, IF ONE OF THEM IS TRUE, */
 
 
-int anwer;
+string anwer;
 cin>> anwer;
 
 while(cin.fail() || anwer != 'a' && anwer !='A' && anwer !='b' 
@@ -184,10 +187,10 @@ int employecount=0;
 
 cout<<" Enter, how many employees do you want to evaluate? ";
 cin>>employecount;
-checkuserinput(employecount);
+employecount = checkuserinput(employecount);
 vector<int> emplscore (employecount);
 
-int inter =0 ; 
+//int  = 0; 
 
 for(int i=0; i<emplscore.size(); i++) {
 cout<<"Input the score for: "<<i+1<<" employee.";
@@ -239,15 +242,14 @@ lead.close();}
 cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
 int cont;
 cin>>cont;
-cont= checkdatatypes(cont); 
+cont = checkdatatypes(cont); 
 if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to be int 
  else if (cont == 1){
-
+char continueornot = 'y'; //cannot be declared inside the DO BLOCK since overwise the WHILE condition cannot see it (an error will be raised - out of scope)
 
 //FIRST SCENARIO 1. (DO-WHILE)
 //why i prefered to use the do while loop
     do{ 
-char continueornot = 'y'; 
 
  cout<<"What value are you looking for?"<<endl;
  int findscore;
