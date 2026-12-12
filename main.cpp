@@ -208,7 +208,7 @@ sort (emplscore.begin(), emplscore.end(), greater{});
 
 
 
-
+//----------------------------------------------------------------------------------------------
 //created a 3 top list 
 ofstream lead ("leaderboard.txt");
 if (!lead.is_open()) {
@@ -226,11 +226,13 @@ if(counter==3){
     break;}}
 lead.close();}
 //created a 3 top list 
+//-------------------------------------------------------------------------------------------------
+
 
 
 
 //-----------------------------------------------------------------------------------------------
-//value finder
+//VALUE FINDER
  //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP -> just ask after the if and else statements
 
 
@@ -242,9 +244,8 @@ if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to 
  else if (cont == 1){
 
 
-//FIRST SCENARIO WITH DO-WHILE 
-//EXPLAIN WHY WE USED DO-WHILE-
-
+//FIRST SCENARIO 1. (DO-WHILE)
+//why i prefered to use the do while loop
     do{ 
 char continueornot = 'y'; 
 
@@ -265,32 +266,35 @@ cerr<<"No value encountered"<< endl;}
  cin>>continueornot;
  //no need for a check for y or n, since the do while loop, WILL continue going only with y OR Y, n or c doesn't matter, it will stop
     } while (continueornot == 'y' || continueornot == 'Y'); 
-
-
-
-
-
-
  }
 
 
 
+/*SECOND SCENARION 2. (WHILE LOOP)
+char continueornot2 = 'y';
+while(contnueornot2== 'y' || continueornot2 == 'Y'){
 
+ cout<<"What value are you looking for?"<<endl;
+ int findscore;
+ cin>>findscore;
+ findscore = checkuserinput(findscore);
+ auto it = find(emplscore.begin(), emplscore.end(), findscore);
+ 
+  if (it != emplscore.end()){
+cout<<"the value was successfully encountered -> "<< *it<< endl;
+cout<< "This score belongs to the user with this index -> " << it - emplscore.begin()<<endl; 
+} 
+else {
+cerr<<"No value encountered"<< endl; }
+cout<<"Do you want to continue looking for another value (write y/n)"<<endl;
+cin>>continueornot2; 
 
+//if user input Y, the entire loop will start from the beggining, if another 
+//value it will input, the loop will stop entirely -> stopped seaching for elements
+}
 
-
-//in this case we have to check if iterator doesn't equal to the end function ( which has to return iterator pointing ot the past the end position, like a step further
-//than the last element
-
-/*
-if vector != .emty();
-auto finder = find(emplscore.begin(), emplscpre.en(), ) 
-returning it we hav eto check if it doesnt equal to end 
---> cout the value -> which employeee does it has 
 */
-
-
-
+//-----------------------------------------------------------------------------------------------------------------
 
 
 
