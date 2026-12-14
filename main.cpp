@@ -89,7 +89,7 @@ ofstream tofile("tofile.txt");
 if(!tofile.is_open()){
 cerr<<"[The file named: tofile, failed to open, consequently failed to insert produce results]";
 return;
-} else { tofile<< "[Employees score results...]";
+} else { tofile<< "[Employees score results...]"<<endl;
 tofile <<"--"<<"Maximum score: "<<"--"<<*max<<endl;
 tofile <<"--"<< "Minimum score: " <<"--"<<*min<<endl;
 tofile <<"--"<< "Average score: " <<"--"<<average<<endl;
@@ -158,16 +158,8 @@ maxlimit=10;
 else if(anwer=='B' || anwer=='b'){
 maxlimit=100;}     
 
-
-//if i write here ||, subsequently if the one of them is gonna be or true || true OR true||false  -> 
-//  TRUE WILL BE RETURNED, THE LOOP WILL CONTINUE RUNNING. BUT USING &&, IF ONE OF THEM IS TRUE, */
-
-
-string anwer;
-cin>> anwer;
-
-while(cin.fail() || anwer != 'a' && anwer !='A' && anwer !='b' 
-&& anwer !='B'){
+while(cin.fail() || (anwer != 'a' && anwer !='A' && anwer !='b' 
+&& anwer !='B')){
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
@@ -178,6 +170,29 @@ if(anwer=='A' || anwer=='a'){
 maxlimit=10; 
 }
 else if(anwer=='B' || anwer=='b'){
+maxlimit=100;}     
+
+
+
+//if i write here ||, subsequently if the one of them is gonna be or true || true OR true||false  -> 
+//  TRUE WILL BE RETURNED, THE LOOP WILL CONTINUE RUNNING. BUT USING &&, IF ONE OF THEM IS TRUE, */
+
+
+string anwer;
+cin>> anwer;
+
+while(cin.fail() || (anwer != "a" && anwer != "A" && anwer != "b" 
+&& anwer != "B")){
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(),'\n');
+cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
+cin>>anwer; //now its of correct data type  
+}
+
+if(anwer=="A" || anwer=="a"){
+maxlimit=10; 
+}
+else if(anwer=="B" || anwer=="b"){
 maxlimit=100;}     
 
 
