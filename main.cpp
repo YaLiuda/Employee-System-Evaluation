@@ -8,8 +8,28 @@
  //FIX THE INPUTING SYSTEMS 
 using namespace std;
 
+
+
+
 //pre-declared a function, it does exists down bellow
 void checkforLOG();
+
+
+//a function which checks for YES OR NO inputs 
+char checksyn(char permiss){ 
+while(permiss != 'n' || permiss != 'N' || permiss != 'Y'|| permiss != 'y'){
+cerr<<"Please, enter a valid answer: N (no) or Y (yes)"<<endl;
+cin>>permiss;
+}
+return char;
+}
+
+
+
+
+
+
+
 
 int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
     while(cin.fail()){
@@ -214,7 +234,7 @@ cin>>score;
 //CREATE A SEPARATE FUNCTION WHERE I WILL CHECK THE SCORE
 score = checkscore(score, maxlimit); 
 //we still have to check if the score is >maxlimit
-emplscore[i] = score; }
+emplscore.at(i) = score; }
  
 
 
@@ -263,7 +283,8 @@ if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to 
 char continueornot = 'y'; //cannot be declared inside the DO BLOCK since overwise the WHILE condition cannot see it (an error will be raised - out of scope)
 
 //FIRST SCENARIO 1. (DO-WHILE)
-//why i prefered to use the do while loop
+//why i prefered to use the do while loop since in this case it will look cleaner, and it
+//simply fits better to that role, snce we are doing the same thing, while the condition is true (  {}WHILE ())
     do{ 
 
  cout<<"What value are you looking for?"<<endl;
@@ -320,10 +341,66 @@ cin>>continueornot2;
 
 
 int Vmax, Vmin;
+//pass the scores to calculate
 
+
+
+//and how to make all that happen with te call of 1 function?
+
+cout<< "Do you want to change any score (y/n)? "<< endl;
+char permiss;
+cin>>permiss;
+permiss = checksyn(permiss); //y n
+if(permiss == 'n'){cout<<"you've choseen to not change scores"; break; //THIS BREAK WHAT WILL BREAK? 
+}
+else{ 
+//if y 
+do{                 
+char continuetill ='y'
+
+//there is no need to create a separate variable, we alredy hav epermiss which could = n
+
+//main logic 
+
+
+cout<<"Do you want to change more values as well? (y/n)"<< endl; 
+cin>>permiss; permiss = checksyn(permiss); //if it =y - continue, overwise - stop
+} while (permiss !=n);
+
+
+
+
+
+-have to access any score at()
+if we cahnge -> we call the score board function to uptade changes  +  repeatedly call the
+change function (if we change value after operations)
+-do you want to continue or not
+
+
+
+
+
+//we have to make a while loop which will ask the user to continue imputting values
+//    till one of them won't be equal to n or y  -> create a separate function for it + change the program bellow
+
+
+
+//don't want to make any cheker with data type 
+
+char change = 'y';
+
+
+//create here the system where user cn change values 
+// + if it does, call checkscore + the leaderboard function
  change (emplscore, emplscore.size(), &Vmax, &Vmin);
+//we could repeat that action even after we have done these operations
+
 
  return 0;
 }
-/*
-*/
+/*what happens if the user want to input new score for a certain employee? the entire program has
+to run from beggenning? at least the calculations */
+
+
+
+/creation of checksyn function
