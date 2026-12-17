@@ -353,14 +353,34 @@ cin>>permiss;
 permiss = checksyn(permiss); //y n
 if(permiss == 'n'){cout<<"you've choseen to not change scores"; break; //THIS BREAK WHAT WILL BREAK? 
 }
+
 else{ 
-//if y 
 do{                 
-char continuetill ='y'
+//---
+cout<<"What eployee do you want to access? "<<endl;
+int em; cin>>em;
+/*but if we will make separetely the check with the out of range -> the user can input value of incorect data type
+as well*/
+while(cin.fail() || emplscore.at(em)){
+    try{ 
+        throw runtime_error ("[invalid employee] The inserted employee doesn't exist, or the input itself is invalid.");}
+         catch (exception & err){
+        cout<<err.what()<<endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max,'\n');}
+        cout<<"Insert another employee, you want to access "<<endl; 
+        cin>>em;}
+//---
+ cout<<"What new score do you want to input?"<<endl;
+ score call the function with the >1 || maxlimit 
 
-//there is no need to create a separate variable, we alredy hav epermiss which could = n
 
-//main logic 
+         {}
+em=newscore;
+
+
+
+
 
 
 cout<<"Do you want to change more values as well? (y/n)"<< endl; 
