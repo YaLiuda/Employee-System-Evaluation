@@ -18,17 +18,17 @@ while(permiss != 'n' || permiss != 'N' || permiss != 'Y'|| permiss != 'y'){
 cerr<<"Please, enter a valid answer: N (no) or Y (yes)"<<endl;
 cin>>permiss;
 }
-return char;
+return permiss;
 }
 
 
 
 //created a 3 top list (just writes to a file)
-void atoplist(){
+void atoplist(vector<int>&emplscore){ //we have to pass the vector itself as a function parameter
 ofstream lead ("leaderboard.txt");
 if (!lead.is_open()) {
     cerr << "--FAILED TO OPEN A FILE, TO INSERT THE LEADERBOARD RESULTS--";
-    return 1;
+    return; //it cannot return anything
 } else { 
 int counter =0; 
 lead<<"The TOP 3 scores leaders:"<<endl;
@@ -105,7 +105,7 @@ average = sum /ptr.size();
 
 //HERE CALCULATING THE AVERAGE WE COULD WRITE TO A FILE ALL SCORE WHICH
 //ARE >= AVERAGE, BY USING
-for (int j = 0; j < size; j++) {
+for (int j = 0; j < ptr.size(); j++) {
 if (ptr[j] > average) {
 emplScoreMore ++;
 }}
@@ -253,7 +253,7 @@ int Vmax, Vmin;
 
 
 sort (emplscore.begin(), emplscore.end(), greater{});
-atoplist(); //---created a 3 top list, thanks to the sorted el inside the vector
+atoplist(emplscore); //---created a 3 top list, thanks to the sorted el inside the vector
 
 
 //-----------------------------------------------------------------------------------------------
@@ -333,8 +333,8 @@ cout<< "Do you want to change any score (y/n)? "<< endl;
 char permiss;
 cin>>permiss;
 permiss = checksyn(permiss); //y n
-if(permiss == 'n'){cout<<"you've choseen to not change scores"; break; //THIS BREAK WHAT WILL BREAK? 
-}
+if(permiss == 'n'){cout<<"you've choseen to not change scores"<<endl; //INSIDE THE IF STATEMENT BREAK ISNT' AVAIBLE
+}//why not to place it inside the do block?? so the break will work
 
 else{ 
 do{                 
@@ -355,16 +355,16 @@ while(cin.fail() || emplscore.at(em)){
 //---(here make the system where you can add delete change the score)
  cout<<"What new score do you want to input?"<<endl;
 int newscore; cin>>newscore;
-newscore = checkscore(newscore);
-em = newscore;
+newscore = checkscore(newscore, maxlimit);
+emplscore.at(em) = newscore; //we just access a certain el inside the vector (like to a certain employee) + we cahnge its value
 //---the uptade of all operations previously implemented 
 change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
-atoplist(); //it will have the uptaded el? yes since we changed the value of one el from the vector
+atoplist(emplscore); //it will have the uptaded el? yes since we changed the value of one el from the vector
 
 
 cout<<"Do you want to change more values as well? (y/n)"<< endl; 
 cin>>permiss; permiss = checksyn(permiss); //if it =y - continue, overwise - stop
-} while (permiss !=n); }
+} while (permiss != 'n'); }
 
 
  return 0;
