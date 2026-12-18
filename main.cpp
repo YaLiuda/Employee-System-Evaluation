@@ -14,10 +14,10 @@ void checkforLOG();
 
 //a function which checks for YES OR NO inputs 
 char checksyn(char permiss){ 
-while(permiss != 'n' || permiss != 'N' || permiss != 'Y'|| permiss != 'y'){
+while(permiss != 'n' && permiss != 'N' && permiss != 'Y' && permiss != 'y'){
 cerr<<"Please, enter a valid answer: N (no) or Y (yes)"<<endl;
-cin>>permiss;
-}
+cin>>permiss;}
+
 return permiss;
 }
 
@@ -48,7 +48,7 @@ lead.close();}}
 
 int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
     while(cin.fail()){
-cerr<<"INVALID DATA TYPE, INSERT NEW VALUE "<<endl;
+cerr<<"[Value of not corresponding data type]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>data;} 
@@ -58,7 +58,7 @@ return data;
 
 int checkuserinput (int check){
 while (check <1 || cin.fail()){
-cerr<<"The inputed amount is invalid"<<endl;
+cerr<<"[The inputed amount is invalid]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>check;}
@@ -72,7 +72,7 @@ while(cscore>maxlimit || cscore < 1 || cin.fail()){
 try{
 throw runtime_error ("The score is > than the limit of selected evaluating system");}
 catch (const exception & e){
-    cout<<e.what()<<endl; }
+    cerr<<e.what()<<endl; }
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>cscore;}
@@ -114,7 +114,7 @@ emplScoreMore ++;
 cout <<"--"<<"Maximum score: "<<"--"<<*max<<endl;
 cout <<"--"<< "Minimum score: " <<"--"<<*min<<endl;
 cout <<"--"<< "Average score: " <<"--"<<average<<endl;
-cout <<"--"<< "Employes whose score is more than average" <<"-- "<<emplScoreMore;
+cout <<"--"<< "Employes whose score is more than average" <<"-- "<<emplScoreMore<<endl;
 
 
 
@@ -259,7 +259,7 @@ atoplist(emplscore); //---created a 3 top list, thanks to the sorted el inside t
 //-----------------------------------------------------------------------------------------------
 //VALUE FINDER
  //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP -> just ask after the if and else statements
-
+cout<<endl;n
 cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
 int cont;
 cin>>cont;
@@ -271,7 +271,6 @@ char continueornot = 'y'; //cannot be declared inside the DO BLOCK since overwis
 //FIRST SCENARIO 1. (DO-WHILE)
 //why i prefered to use the do while loop since in this case it will look cleaner, and it
 //simply fits better to that role, snce we are doing the same thing, while the condition is true (  {}WHILE ())
-    
 do{ 
 
  cout<<"What value are you looking for?"<<endl;
@@ -349,7 +348,7 @@ while(cin.fail() || emplscore.at(em)){
          catch (exception & err){
         cout<<err.what()<<endl;
         cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max,'\n');}
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');}
         cout<<"Insert another employee, you want to access "<<endl; 
         cin>>em;}
 //---(here make the system where you can add delete change the score)
