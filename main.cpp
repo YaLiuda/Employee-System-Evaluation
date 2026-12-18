@@ -5,13 +5,10 @@
 #include <cctype>
 #include <limits>
 #include <algorithm>
- //FIX THE INPUTING SYSTEMS 
 using namespace std;
 
 
-
-
-//pre-declared a function, it does exists down bellow
+//pre-declared a function, it does exists bellow
 void checkforLOG();
 
 
@@ -25,6 +22,24 @@ return char;
 }
 
 
+
+//created a 3 top list (just writes to a file)
+void atoplist(){
+ofstream lead ("leaderboard.txt");
+if (!lead.is_open()) {
+    cerr << "--FAILED TO OPEN A FILE, TO INSERT THE LEADERBOARD RESULTS--";
+    return 1;
+} else { 
+int counter =0; 
+lead<<"The TOP 3 scores leaders:"<<endl;
+
+for(int &x : emplscore){ 
+counter++; 
+
+lead<< counter << ". " << x <<endl;//used the counter to showcase the place like 1. 2. ...
+if(counter==3){ 
+    break;}}
+lead.close();}}
 
 
 
@@ -68,26 +83,24 @@ return cscore;
 
 
 
-void change (vector<int>& ptr , int size, int *max, int *min) {
-
-/*int ptr if we assign an array to a function it has to contain [] or * like symbol of array. Since otherwise 
-we say like "int ptr is a single variable" */
+void change (vector<int>& ptr , int *max, int *min) {
 *max = ptr[0];
 *min = ptr[0];
 
 int emplScoreMore = 0;
 auto sum = 0;
 int average= 0;
-for (int i =0; i < size; i++) {
-if (*max < ptr[i]) { //we use [] since we continue accessing using the
- //index based system    
+for (int i =0; i < ptr.size(); i++) {
 
+if (*max < ptr[i]) {  
 *max = ptr[i]; }
+
  if (*min > ptr[i]) { 
  *min = ptr[i]; }
+
  sum += ptr[i];}
 
-average = sum /size; 
+average = sum /ptr.size(); 
 
 
 //HERE CALCULATING THE AVERAGE WE COULD WRITE TO A FILE ALL SCORE WHICH
@@ -95,9 +108,9 @@ average = sum /size;
 for (int j = 0; j < size; j++) {
 if (ptr[j] > average) {
 emplScoreMore ++;
-}
+}}
 
-}
+
 cout <<"--"<<"Maximum score: "<<"--"<<*max<<endl;
 cout <<"--"<< "Minimum score: " <<"--"<<*min<<endl;
 cout <<"--"<< "Average score: " <<"--"<<average<<endl;
@@ -123,7 +136,8 @@ checkforLOG();
 
 
 
-
+//---------------------------------------------------------------------------------
+    //CHECKING THE LOGS
 void checkforLOG(){
 ifstream checkingforlog("server.log");
 
@@ -151,7 +165,7 @@ ofstream allinfo ("infofromfile.txt", ios::app); ///СРУСЛЛЛЛЛЛЛЛЛЛ
         
     } }}}
 
-
+//--------------------------------------------------------------------------------------
 
 int main() {
 int maxlimit=10;
@@ -197,21 +211,20 @@ maxlimit=100;}
 //if i write here ||, subsequently if the one of them is gonna be or true || true OR true||false  -> 
 //  TRUE WILL BE RETURNED, THE LOOP WILL CONTINUE RUNNING. BUT USING &&, IF ONE OF THEM IS TRUE, */
 
-
+//SCENARIO 2. When anwer is of string data type 
 string anwer;
 cin>> anwer;
 
-while(cin.fail() || (anwer != "a" && anwer != "A" && anwer != "b" 
-&& anwer != "B")){
+while(cin.fail() || (anwer != "a" && anwer != "A" && anwer != "b" && anwer != "B")){
     cin.clear();
     cin.ignore(numeric_limits<streamsize>::max(),'\n');
-cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
-cin>>anwer; //now its of correct data type  
-}
+cout<<"Your inserted value is invalid. Please, input the new one A/a OR B/b. "<<endl;
+cin>>anwer;}
+
 
 if(anwer=="A" || anwer=="a"){
-maxlimit=10; 
-}
+maxlimit=10;}
+
 else if(anwer=="B" || anwer=="b"){
 maxlimit=100;}     
 
@@ -220,72 +233,46 @@ maxlimit=100;}
 int score;
 int employecount=0; 
 
-cout<<" Enter, how many employees do you want to evaluate? ";
+cout<<"Enter, how many employees do you want to evaluate? ";
 cin>>employecount;
 employecount = checkuserinput(employecount);
 vector<int> emplscore (employecount);
 
-//int  = 0; 
 
 for(int i=0; i<emplscore.size(); i++) {
 cout<<"Input the score for: "<<i+1<<" employee.";
-
 cin>>score;
-//CREATE A SEPARATE FUNCTION WHERE I WILL CHECK THE SCORE
-score = checkscore(score, maxlimit); 
-//we still have to check if the score is >maxlimit
+
+score = checkscore(score, maxlimit);
 emplscore.at(i) = score; }
  
+//1)provide all the operations with alredy existing scores
+int Vmax, Vmin;
+ change (emplscore, &Vmax, &Vmin);
 
 
 
-//creating a leaderboard made max of 3 score, independing if the 
-//vector's size is less than 3 
 sort (emplscore.begin(), emplscore.end(), greater{});
-//by using the sort algorith i sorted all the elements fromt he greates to lowest
-
-
-
-//----------------------------------------------------------------------------------------------
-//created a 3 top list 
-ofstream lead ("leaderboard.txt");
-if (!lead.is_open()) {
-    cerr << "--FAILED TO OPEN A FILE, TO INSERT THE LEADERBOARD RESULTS--";
-    return 1;
-} else { 
-int counter =0; 
-lead<<"The TOP 3 scores leaders:"<<endl;
-
-for(int &x : emplscore){ 
-counter++; 
-
-lead<< counter << ". " << x <<endl;//used the counter to showcase the place like 1. 2. ...
-if(counter==3){ 
-    break;}}
-lead.close();}
-//created a 3 top list 
-//-------------------------------------------------------------------------------------------------
-
-
+atoplist(); //---created a 3 top list, thanks to the sorted el inside the vector
 
 
 //-----------------------------------------------------------------------------------------------
 //VALUE FINDER
  //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP -> just ask after the if and else statements
 
-
 cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
 int cont;
 cin>>cont;
 cont = checkdatatypes(cont); 
-if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to be int 
+if(cont == 0){}  //we cannot compare a char cont to an integer 0 -> cont has to be int not char
  else if (cont == 1){
 char continueornot = 'y'; //cannot be declared inside the DO BLOCK since overwise the WHILE condition cannot see it (an error will be raised - out of scope)
 
 //FIRST SCENARIO 1. (DO-WHILE)
 //why i prefered to use the do while loop since in this case it will look cleaner, and it
 //simply fits better to that role, snce we are doing the same thing, while the condition is true (  {}WHILE ())
-    do{ 
+    
+do{ 
 
  cout<<"What value are you looking for?"<<endl;
  int findscore;
@@ -308,7 +295,7 @@ cerr<<"No value encountered"<< endl;}
 
 
 
-/*SECOND SCENARION 2. (WHILE LOOP)
+/*SECOND SCENARION 2. (WITH WHILE LOOP)
 char continueornot2 = 'y';
 while(contnueornot2== 'y' || continueornot2 == 'Y'){
 
@@ -338,14 +325,9 @@ cin>>continueornot2;
 
 
 
-
-
-int Vmax, Vmin;
-//pass the scores to calculate
-
-
-
 //and how to make all that happen with te call of 1 function?
+//ALL THAT COULD BE A SEPARATE FUNCTION WHICH WILL RETURN THE VECTOR WITH UPTADED EL
+
 
 cout<< "Do you want to change any score (y/n)? "<< endl;
 char permiss;
@@ -370,57 +352,20 @@ while(cin.fail() || emplscore.at(em)){
         cin.ignore(numeric_limits<streamsize>::max,'\n');}
         cout<<"Insert another employee, you want to access "<<endl; 
         cin>>em;}
-//---
+//---(here make the system where you can add delete change the score)
  cout<<"What new score do you want to input?"<<endl;
- score call the function with the >1 || maxlimit 
-
-
-         {}
-em=newscore;
-
-
-
-
+int newscore; cin>>newscore;
+newscore = checkscore(newscore);
+em = newscore;
+//---the uptade of all operations previously implemented 
+change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
+atoplist(); //it will have the uptaded el? yes since we changed the value of one el from the vector
 
 
 cout<<"Do you want to change more values as well? (y/n)"<< endl; 
 cin>>permiss; permiss = checksyn(permiss); //if it =y - continue, overwise - stop
-} while (permiss !=n);
-
-
-
-
-
--have to access any score at()
-if we cahnge -> we call the score board function to uptade changes  +  repeatedly call the
-change function (if we change value after operations)
--do you want to continue or not
-
-
-
-
-
-//we have to make a while loop which will ask the user to continue imputting values
-//    till one of them won't be equal to n or y  -> create a separate function for it + change the program bellow
-
-
-
-//don't want to make any cheker with data type 
-
-char change = 'y';
-
-
-//create here the system where user cn change values 
-// + if it does, call checkscore + the leaderboard function
- change (emplscore, emplscore.size(), &Vmax, &Vmin);
-//we could repeat that action even after we have done these operations
+} while (permiss !=n); }
 
 
  return 0;
 }
-/*what happens if the user want to input new score for a certain employee? the entire program has
-to run from beggenning? at least the calculations */
-
-
-
-/creation of checksyn function
