@@ -57,7 +57,7 @@ return data;
 
 
 int checkuserinput (int check){
-while (check <1 || cin.fail()){
+while (check <=1 || cin.fail()){
 cerr<<"[The inputed amount is invalid]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -68,7 +68,7 @@ return check;
 
 
 int checkscore (int cscore, int maxlimit){
-while(cscore>maxlimit || cscore < 1 || cin.fail()){
+while(cscore>maxlimit || cscore < 0 || cin.fail()){
 try{
 throw runtime_error ("The score is > than the limit of selected evaluating system");}
 catch (const exception & e){
@@ -110,11 +110,12 @@ if (ptr[j] > average) {
 emplScoreMore ++;
 }}
 
-
+cout<<endl;
+cout<<"[calculation's results]"<<endl;
 cout <<"--"<<"Maximum score: "<<"--"<<*max<<endl;
 cout <<"--"<< "Minimum score: " <<"--"<<*min<<endl;
 cout <<"--"<< "Average score: " <<"--"<<average<<endl;
-cout <<"--"<< "Employes whose score is more than average" <<"-- "<<emplScoreMore<<endl;
+cout <<"--"<< "Employes whose score is more than average: " <<"--"<<emplScoreMore<<endl;
 
 
 
@@ -259,7 +260,7 @@ atoplist(emplscore); //---created a 3 top list, thanks to the sorted el inside t
 //-----------------------------------------------------------------------------------------------
 //VALUE FINDER
  //WE CANNOT USE BREAK, SINCE IT WILL LEAVE THE ENTIRE DO WHILE LOOP -> just ask after the if and else statements
-cout<<endl;n
+cout<<endl;
 cout<<"Do you want to search for a score? If yes, input 1. If no, input 0."<<endl;
 int cont;
 cin>>cont;
@@ -340,9 +341,8 @@ do{
 //---
 cout<<"What eployee do you want to access? "<<endl;
 int em; cin>>em;
-/*but if we will make separetely the check with the out of range -> the user can input value of incorect data type
-as well*/
-while(cin.fail() || emplscore.at(em)){
+
+while(cin.fail() || em<0 || em>emplscore.size()){
     try{ 
         throw runtime_error ("[invalid employee] The inserted employee doesn't exist, or the input itself is invalid.");}
          catch (exception & err){
@@ -351,6 +351,10 @@ while(cin.fail() || emplscore.at(em)){
         cin.ignore(numeric_limits<streamsize>::max(),'\n');}
         cout<<"Insert another employee, you want to access "<<endl; 
         cin>>em;}
+cout<<"You accessed the "<< em <<"employee"<<"it's score is"<<emplscore[em-1]<<endl;
+
+
+
 //---(here make the system where you can add delete change the score)
  cout<<"What new score do you want to input?"<<endl;
 int newscore; cin>>newscore;
