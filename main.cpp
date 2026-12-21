@@ -140,30 +140,25 @@ checkforLOG();
 //---------------------------------------------------------------------------------
     //CHECKING THE LOGS
 void checkforLOG(){
-ifstream checkingforlog("server.log");
-ofstream allinfo ("infofromfile.txt"); 
+ifstream logread ("server.log");
+if (!logread.is_open()){
+    cerr<<"[Failed to open the log file ]";
+} else {
+ofstream info ("infofromfile.txt", ios::trunc); 
 
-if(!checkingforlog.is_open()){
-    cerr<<"[FAILED TO OPEN THE LOG FILE]";
-    return;} 
-    
-    else {
-    string loginfo;
-    
-    while(getline(checkingforlog, loginfo)){ //read from file
-size_t index= loginfo.find("INFO");
-if(index != string::npos){    //look for the text (if its encountered)
+string linesfromlog;
+while(getline(logread, linesfromlog)){
+size_t in = linesfromlog.find("INFO");
+if(in != string::npos){
 
-        if(!allinfo.is_open()){
-            cerr<<"[FILE FAILED TO OPEN]";
-        return ;
-        } else {
-           allinfo.open("infofromfile.txt", ios::app);
-            allinfo << loginfo <<endl;} //we interact with the file through the object, and we just write to it the lines sotred inside the loginfo variable
-                   
-    } // we don't need to alert the user if the text was encontered or not, since overwise each time when we will fetch the line from a file wich won't contain the info level urgency message, it will constantly output the warning else cerr<<"[No info messages encountered]";
-   }  allinfo.close(); //we don't have to close the file at each iteration
-   }}
+if(!info.is_open()){
+cerr<<"[Failed to open the file to insert all info messages]"<<endl;
+} else { info<<linesfromlog<<endl;}
+} //no else for npos
+} info.close()
+  //when we alredy finish reading from the file, we will close the file
+  logread.close();}//it has to be closed, if it was initially opened -> inside the else statement
+   }
 
 //--------------------------------------------------------------------------------------
 
