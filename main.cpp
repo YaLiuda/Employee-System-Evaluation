@@ -8,6 +8,7 @@
 using namespace std;
 
 
+
 //pre-declared a function, it does exists bellow
 void checkforLOG();
 
@@ -155,9 +156,9 @@ if(!info.is_open()){
 cerr<<"[Failed to open the file to insert all info messages]"<<endl;
 } else { info<<linesfromlog<<endl;}
 } //no else for npos
-} info.close()
+} info.close();
   //when we alredy finish reading from the file, we will close the file
-  logread.close();}//it has to be closed, if it was initially opened -> inside the else statement
+  logread.close();} //it has to be closed, if it was initially opened -> inside the else statement
    }
 
 //--------------------------------------------------------------------------------------
@@ -333,6 +334,55 @@ if(permiss == 'n'){cout<<"you've choseen to not change scores"<<endl; //INSIDE T
 else{ 
 do{                 
 //---
+------------------------------------------------------------------------------------------------
+/*
+try to reinvent that system but with the at function which has to be inside the try block. Since, overwise, throwing an error, the catch fails to catch it.
+
+*/
+
+
+cout<<"What eployee do you want to access? "<<endl;
+int em; cin>>em;
+
+while(cin.fail() || emplscore.at(em)) {
+    try{ 
+        throw runtime_error ("[invalid employee] The inserted employee doesn't exist, or the input itself is invalid.");}
+         catch (exception & err){
+        cout<<err.what()<<endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(),'\n');}
+        cout<<"Insert another employee, you want to access "<<endl; 
+        cin>>em;}
+cout<<"You accessed the "<< em <<" employee "<<"it's score is -- "<<emplscore[em-1]<<" --"<<endl;
+bool ch1 = true; bool ch2 = true;
+while(ch1 == true && ch2 ==true){
+    try{
+     emplscore.at(em);
+     catch (exception & err){
+        cerr<<err.what()<<endl;
+        cin>>em; //HOW TO MAKE THAT VALUE TO BE CHEKED, SINCE OVERWISE ch1 !=false 
+        ch1=false;
+if(cin.fail()){
+throw runtime_error (....)
+catch
+cin>>...
+=false                             
+}
+
+     }
+    }
+}
+
+
+
+--------------------------------EXPERIMENTAL ZONE---------------------------------------------
+
+
+
+
+
+
+
 cout<<"What eployee do you want to access? "<<endl;
 int em; cin>>em;
 
@@ -345,7 +395,7 @@ while(cin.fail() || em<0 || em>emplscore.size()){
         cin.ignore(numeric_limits<streamsize>::max(),'\n');}
         cout<<"Insert another employee, you want to access "<<endl; 
         cin>>em;}
-cout<<"You accessed the "<< em <<"employee"<<"it's score is"<<emplscore[em-1]<<endl;
+cout<<"You accessed the "<< em <<" employee "<<"it's score is -- "<<emplscore[em-1]<<" --"<<endl;
 
 
 
