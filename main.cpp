@@ -141,30 +141,29 @@ checkforLOG();
     //CHECKING THE LOGS
 void checkforLOG(){
 ifstream checkingforlog("server.log");
+ofstream allinfo ("infofromfile.txt"); 
 
-if(checkingforlog.is_open()){
+if(!checkingforlog.is_open()){
+    cerr<<"[FAILED TO OPEN THE LOG FILE]";
+    return;} 
+    
+    else {
     string loginfo;
-while(getline(checkingforlog, loginfo)){
-size_t index= loginfo.find("INFO");  
-if(index != string::npos){    /*
-    Like in this case the readed lines from the file are gonna be assigned to the loginfo variable 
-thereafter we are looking for the word wrotten in the () if it finds it will return a index position where the word in the sentence beggins 
-however the program will continue executing in case if the index position isnt equal to no position like if the word actually EXIST IN THE STRING LINE CURRENTLY 
-thus writing to a file sentence where the info keyword is we use the loginfo variable since if the index was faunded means what the variable currently holded the necessary line*/
-/* its like being able to actually output the sentence where the word what we are looking for locates is by outputting
-the entire line where it was founded and the presence of index position confirmed it*/   
-
-
-ofstream allinfo ("infofromfile.txt", ios::app); ///СРУСЛЛЛЛЛЛЛЛЛЛCHECKKKK
+    
+    while(getline(checkingforlog, loginfo)){ //read from file
+size_t index= loginfo.find("INFO");
+if(index != string::npos){    //look for the text (if its encountered)
 
         if(!allinfo.is_open()){
             cerr<<"[FILE FAILED TO OPEN]";
         return ;
         } else {
-            allinfo << loginfo <<endl; //writing index it will output the
-             allinfo.close();} 
-        
-    } }}}
+           allinfo.open("infofromfile.txt", ios::app);
+            allinfo << loginfo <<endl;} //we interact with the file through the object, and we just write to it the lines sotred inside the loginfo variable
+                   
+    } // we don't need to alert the user if the text was encontered or not, since overwise each time when we will fetch the line from a file wich won't contain the info level urgency message, it will constantly output the warning else cerr<<"[No info messages encountered]";
+   }  allinfo.close(); //we don't have to close the file at each iteration
+   }}
 
 //--------------------------------------------------------------------------------------
 
