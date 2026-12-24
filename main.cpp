@@ -230,13 +230,13 @@ int score;
 int employecount=0; 
 
 cout<<"Enter, how many employees do you want to evaluate? ";
-cin>>employecount;
+cin>>employecount; //if user insert
 employecount = checkuserinput(employecount);
 vector<int> emplscore (employecount);
 
 
 for(int i=0; i<emplscore.size(); i++) {
-cout<<"Input the score for: "<<i+1<<" employee.";
+cout<<"Input the score for: "<<i+1<<" employee: ";
 cin>>score;
 
 score = checkscore(score, maxlimit);
