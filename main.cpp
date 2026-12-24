@@ -58,7 +58,12 @@ return data;
 
 
 int checkuserinput (int check){
-while (check <=1 || cin.fail()){
+while (check <=1 || cin.fail() || cin.peek() != '\n' || cin.peek() != EOF){
+    //by using the peek function we can check the next value since it will return the symbol that syn couldn't read, 
+    //because of that checking if the charact that the cin could read isn't end of line or EOF, which means the user's input 
+    //contained junk after the decimals, which were saved in the inputting buffer, subsequently the another cin,
+    //which has to extact the first faced values of another data type like STRING OR CHAR (something that can contain g) 
+    //as a consequnce it will be automatically readed by that cin, and the user won't even be able to insert its own value
 cerr<<"[The inputed amount is invalid]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -337,7 +342,7 @@ do{
 cout<<"What eployee do you want to access? "<<endl;
 int em; cin>>em;
 
-while(cin.fail() || em<0 || em>emplscore.size()){
+while(cin.fail() || em<0 || em>emplscore.size() || cin.peek() != '\n' || cin.peek != EOF){
     try{ 
         throw runtime_error ("[invalid employee] The inserted employee doesn't exist, or the input itself is invalid.");}
          catch (exception & err){
