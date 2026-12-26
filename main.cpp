@@ -330,9 +330,6 @@ cin>>continueornot2;
 //-----------------------------------------------------------------------------------------------------------------
 
 
-
-
-
 //and how to make all that happen with te call of 1 function?
 //ALL THAT COULD BE A SEPARATE FUNCTION WHICH WILL RETURN THE VECTOR WITH UPTADED EL
 
