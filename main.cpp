@@ -71,15 +71,6 @@ return check;
 
 
 
-
-
-
-
-
-
-
-
-
 int checkscore (int cscore, int maxlimit){
 while ((cin.peek() != '\n' && cin.peek() != EOF) || cscore>maxlimit || cscore < 0 || cin.fail()){
 try{
