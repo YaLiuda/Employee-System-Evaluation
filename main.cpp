@@ -15,7 +15,9 @@ void checkforLOG();
 
 //a function which checks for YES OR NO inputs 
 char checksyn(char permiss){ 
-while(permiss != 'n' && permiss != 'N' && permiss != 'Y' && permiss != 'y'){
+while(permiss != 'n' && permiss != 'N' && permiss != 'Y' && permiss != 'y' || (cin.peek() != '\n' && cin.peek() != EOF)){
+    //no need for cin.fail - cin.clear, since char be any symbol so we won't need to wake up the cin
+    cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cerr<<"Please, enter a valid answer: N (no) or Y (yes)"<<endl;
 cin>>permiss;}
 
@@ -43,12 +45,8 @@ if(counter==3){
 lead.close();}}
 
 
-
-
-
-
 int checkdatatypes (int data){ //function made to CHEK THE DATA TYPE 
-    while(cin.fail()){
+    while( (cin.peek() != '\n' && cin.peek() != EOF) || cin.fail()) {
 cerr<<"[Value of not corresponding data type]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
@@ -57,8 +55,8 @@ return data;
 } //} cannot be there, since overwise we will return this value constantly
 
 
-int checkuserinput (int check){
-while (check <=1 || cin.fail() || cin.peek() != '\n' || cin.peek() != EOF){
+int checkuserinput (int check){ 
+while ((cin.peek() != '\n' && cin.peek() != EOF) || (check <= 0 || cin.fail())){
     //by using the peek function we can check the next value since it will return the symbol that syn couldn't read, 
     //because of that checking if the charact that the cin could read isn't end of line or EOF, which means the user's input 
     //contained junk after the decimals, which were saved in the inputting buffer, subsequently the another cin,
@@ -73,10 +71,19 @@ return check;
 
 
 
+
+
+
+
+
+
+
+
+
 int checkscore (int cscore, int maxlimit){
-while(cscore>maxlimit || cscore < 0 || cin.fail()){
+while ((cin.peek() != '\n' && cin.peek() != EOF) || cscore>maxlimit || cscore < 0 || cin.fail()){
 try{
-throw runtime_error ("The score is > than the limit of selected evaluating system");}
+throw runtime_error ("Invalid score, more than limit or its data type is invalid");}
 catch (const exception & e){
     cerr<<e.what()<<endl; }
 cin.clear();
@@ -241,7 +248,7 @@ vector<int> emplscore (employecount);
 
 
 for(int i=0; i<emplscore.size(); i++) {
-cout<<"Input the score for: "<<i+1<<" employee: ";
+cout<<"Input the score for - "<<i+1<<" employee: ";
 cin>>score;
 
 score = checkscore(score, maxlimit);
@@ -282,13 +289,14 @@ do{
  
   if (it != emplscore.end()){
 cout<<"the value was successfully encountered -> "<< *it<< endl;
-cout<< "This score belongs to the user with this index -> " << it - emplscore.begin()<<endl; 
+cout<< "This score belongs to the " << it - emplscore.begin()<<"user"<<endl; 
 } 
 else {
 cerr<<"No value encountered"<< endl;}
  
   cout<<"Do you want to look for another value (write y/n)? "<<endl;
  cin>>continueornot;
+ continueornot = checksyn(continueornot); 
  //no need for a check for y or n, since the do while loop, WILL continue going only with y OR Y, n or c doesn't matter, it will stop
     } while (continueornot == 'y' || continueornot == 'Y'); 
  }
@@ -342,25 +350,25 @@ do{
 cout<<"What eployee do you want to access? "<<endl;
 int em; cin>>em;
 
-while(cin.fail() || em<0 || em>emplscore.size() || cin.peek() != '\n' || cin.peek != EOF){
-    try{ 
-        throw runtime_error ("[invalid employee] The inserted employee doesn't exist, or the input itself is invalid.");}
-         catch (exception & err){
-        cout<<err.what()<<endl;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(),'\n');}
-        cout<<"Insert another employee, you want to access "<<endl; 
-        cin>>em;}
+while ((cin.peek() != '\n' && cin.peek() != EOF) || (em <= 0 || cin.fail()) || em <= 0 || em>emplscore.size()){
+ cerr<<"[The employee number is invalid]"<<endl;
+cin.clear();
+cin.ignore(numeric_limits<streamsize>::max(),'\n');
+cin>>em;}
+
 cout<<"You accessed the "<< em <<" employee "<<"it's score is -- "<<emplscore[em-1]<<" --"<<endl;
 
 
-
 //---(here make the system where you can add delete change the score)
+
+
  cout<<"What new score do you want to input?"<<endl;
 int newscore; cin>>newscore;
 newscore = checkscore(newscore, maxlimit);
-emplscore.at(em) = newscore; //we just access a certain el inside the vector (like to a certain employee) + we cahnge its value
+emplscore[em-1] = newscore;
+
 //---the uptade of all operations previously implemented 
+
 change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
 atoplist(emplscore); //it will have the uptaded el? yes since we changed the value of one el from the vector
 
