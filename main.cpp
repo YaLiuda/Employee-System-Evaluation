@@ -250,6 +250,7 @@ int Vmax, Vmin;
 vector<int> sortedscores = emplscore; //vector to store sorted order
 
 sort (sortedscores.begin(), sortedscores.end(), greater{}); //DO NOT SORT THE ORIGINAL VECTOR
+
 change (emplscore, &Vmax, &Vmin);
 atoplist(emplscore);
 checkforLOG(); //it doesn't influence to the op, but it would be better if the log results would be uptaded as well 
@@ -363,7 +364,8 @@ emplscore[em-1] = newscore;
 
 
 //---the uptade of all operations previously implemented 
-cerr<<"[The new changes were applied -> uptaded results in files]";
+cerr<<endl;
+cerr<<"[The new changes were applied -> uptaded results in files]"<<emdl;
 change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
 atoplist(emplscore); //it will have the uptaded el? yes since we changed the value of one el from the vector
 checkforLOG(); //it doesn't influence to the op, but it would be better if the log results would be uptaded as well 
