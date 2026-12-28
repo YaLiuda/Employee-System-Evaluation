@@ -377,3 +377,165 @@ cin>>permiss; permiss = checksyn(permiss); //if it =y - continue, overwise - sto
 
  return 0;
 }
+
+
+
+/*
+int employeeID = 101;
+string employeeName = "Alex";
+double employeeSalary = 2500.50;
+int employeeAge = 25;
+
+
+suppose we have 400 of these employees -> structure allows us to group variables of different dt in one
+structure since owervise we would need to manage 400 separate variables
+
+EXAMPLE OF NAMED STRUCTURE: is then we create a name of struct which can be used whenever we want
+to create a variable of this type 
+-------------------------------------------
+
+stuct employees {
+int age;
+string name;
+};   WE CREATED A DATA TYPE, not an employee yet, we described what each employee should contain 
+
+
+int describes how an integer looks like
+string describes how a string variable should look like but int his case
+this data type describes how an employee should look like
+
+
+int main(){
+employees Employer 1;         //created an object of this data type, through which we will assign 
+values to structure's members
+
+Employer1.name = "anton";       the dot it the OPERATOR TO ACCESS A MEMMBER (memmber access operator)
+
+
+}
+
+--------------------------------------------
+example:
+
+employees student 1;
+employees student 2; 
+and how to make the program automatically create the necessary amount of objects and then the user can
+select (or evaluate each employee or just enter its role or if you are administrator you can add or 
+delete or change someone's score and NOT SCORE ONLY, but the employee as well)
+
+student 1 and student 2 they act like 2 independent objects since despite they use the same structure's 
+members, the user access to each of them separately by using their object's names
+-----------------------------------------
+
+
+
+
+Unnamed type of structures
+
+
+struct { 
+int 
+string
+} mystructure;
+
+
+we hadn't created the name for this data type, instead we just created a variable 
+Like type of structure doesn't have a reusable name, as a consequence we cannot use that type simply
+explain the main function of the unnamed type structure (like why we cannot create more variables
+of these types if they were no created initially when we were declaring the struct, BECAUSE OF THAT
+WE CANNOT CREATE NEW VARIABLES IN THE OTHER FUNCTION, since this structure's name isn't reusable)
+
+EWAYS TO DECLARE THE OBJECT OF THE NAMED STRUCTURE TYPE:
+1)
+struct employes{
+int 
+string
+}  student1;              //by using this way we declared a data type for the named structure type 
+                         //because of that its name is reusable, and we can create whenever we want the 
+                        //amount of variables we want
+
+
+2) 
+struct employes{
+int
+string
+};                         
+
+employes Employer1;
+employes Employer2;
+//they are created out of any function, subsq can be used in any function 
+
+
+
+3) Then we create in the main varibales of this data type (the data type is a nammed structure)
+
+struct employes{
+int
+string}
+int main(){
+employes EMPLOYER1;
+employes EMPLOYER2;}
+ 
+
+LIKE THE VERIABLES CREATED IN A CERTAIN FUNCTION THEY ARE LOCAL TO IT
+-----------------------------------
+ONE STRUCTURE IN MULTIPLE VARIABLES
+
+One structure can be used for multiple variables where each variable is independent to another despite 
+they use the same acess members like 
+
+struct employers{
+int id;
+string name;
+double salary;
+int score;
+}
+
+int main();
+employers employer1; //created an object whith which we can access to a certain structure's memmber
+employers employer2; 
+employers employer3;
+
+employer1.name="Harry";
+employer2.name = "Germiona";
+employer3.name = "Ron";
+
+employer1.id = 3;
+employer2.id = 15;
+employer3.id = 1;
+
+
+like in this case by declaring independently the objects we can assign to each structure's member 
+their own iformation (EACH OBJECT STORES ITS OWN INFORMATION)
+
+there is another way to declare the information for each object
+
+
+employers employee1 = {3, "Harry", 45.2, 67 } //The declared inf inside the brackets has to be in the same
+//order as it was declared inside the structure 
+employers employee2 = {6, "Germiona", 34.2, 100}
+                        this order cannot be mixed
+
+                        THE VALUES ARE ASSIGNED ACCORDING TO THE ORDER IN TWHICH THEY WERE DECLARED
+
+
+
+IN THE MODERN VERSION THERE IS ANOTHER WAY HOW WE CAN ASSSIGN INFORMATION BY USING THE OBJECTS
+
+Employeers employee1 = {
+.id =23;
+.name = "Harry",
+.salary = 25.00
+.score = 45 };
+
+
+
+
+
+
+
+
+
+
+
+*/
