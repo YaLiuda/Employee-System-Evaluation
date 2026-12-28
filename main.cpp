@@ -18,7 +18,7 @@ char checksyn(char permiss){
 while(permiss != 'n' && permiss != 'N' && permiss != 'Y' && permiss != 'y' || (cin.peek() != '\n' && cin.peek() != EOF)){
     //no need for cin.fail - cin.clear, since char be any symbol so we won't need to wake up the cin
     cin.ignore(numeric_limits<streamsize>::max(),'\n');
-cerr<<"Please, enter a valid answer: N (no) or Y (yes)"<<endl;
+cerr<<"Please, enter a valid answer: Y (yes) or N (no)"<<endl;
 cin>>permiss;}
 
 return permiss;
@@ -247,12 +247,14 @@ emplscore.at(i) = score; }
  
 //1)provide all the operations with alredy existing scores
 int Vmax, Vmin;
- change (emplscore, &Vmax, &Vmin);
+vector<int> sortedscores = emplscore; //vector to store sorted order
+
+sort (sortedscores.begin(), sortedscores.end(), greater{}); //DO NOT SORT THE ORIGINAL VECTOR
+change (emplscore, &Vmax, &Vmin);
+atoplist(emplscore);
+checkforLOG(); //it doesn't influence to the op, but it would be better if the log results would be uptaded as well 
 
 
-
-sort (emplscore.begin(), emplscore.end(), greater{});
-atoplist(emplscore); //---created a 3 top list, thanks to the sorted el inside the vector
 
 
 //-----------------------------------------------------------------------------------------------
@@ -280,7 +282,7 @@ do{
  
   if (it != emplscore.end()){
 cout<<"the value was successfully encountered -> "<< *it<< endl;
-cout<< "This score belongs to the " << it - emplscore.begin()<<"user"<<endl; 
+cout<< "This score belongs to the --" << it - emplscore.begin() + 1<<"-- user"<<endl; 
 } 
 else {
 cerr<<"No value encountered"<< endl;}
@@ -339,7 +341,8 @@ cout<<"What eployee do you want to access? "<<endl;
 int em; cin>>em;
 
 while ((cin.peek() != '\n' && cin.peek() != EOF) || (em <= 0 || cin.fail()) || em <= 0 || em>emplscore.size()){
- cerr<<"[The employee number is invalid]"<<endl;
+ cerr<<"[The employee number is invalid. Please enter a valid employee number]" <<endl;
+ cerr<<"[There are: "<<emplscore.size()<<" employees in the system.]"<<endl;
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>em;}
@@ -355,11 +358,15 @@ int newscore; cin>>newscore;
 newscore = checkscore(newscore, maxlimit);
 emplscore[em-1] = newscore;
 
-//---the uptade of all operations previously implemented 
 
+
+
+
+//---the uptade of all operations previously implemented 
+cerr<<"[The new changes were applied -> uptaded results in files]";
 change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
 atoplist(emplscore); //it will have the uptaded el? yes since we changed the value of one el from the vector
-
+checkforLOG(); //it doesn't influence to the op, but it would be better if the log results would be uptaded as well 
 
 cout<<"Do you want to change more values as well? (y/n)"<< endl; 
 cin>>permiss; permiss = checksyn(permiss); //if it =y - continue, overwise - stop
