@@ -70,8 +70,33 @@ return check;
 }
 
 
+/* TRY TO RECREATE THE checkscore but including struct's feature
 
-int checkscore (int cscore, int maxlimit){
+
+vector<employees> employscore (employecount);
+for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
+//stored inside the vector to which we can access by using the index-based system
+
+    cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
+int scores; 
+cin>>scores[i].score; 
+scores[i].score = checkscore (scores[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
+
+ cout<<"Insert the id for -" << i+1 <<"- employee." <<endl; "
+int id; //each id can have max 8 digits  
+
+}
+
+
+    string department;
+    string namesurn;
+};
+
+
+*/
+
+//since score (from struct) is already an int, subsq it will be automatically assigned into the cscore variable
+int checkscore (int& cscore, int maxlimit){
 while ((cin.peek() != '\n' && cin.peek() != EOF) || cscore>maxlimit || cscore < 0 || cin.fail()){
 try{
 throw runtime_error ("Invalid score, more than limit or its data type is invalid");}
@@ -80,10 +105,29 @@ catch (const exception & e){
 cin.clear();
 cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>cscore;}
-//if the return is gonna be located innside the while loop
-//the score is gonna be returned constantly even without checking 
 return cscore;
 }
+
+
+int idcheck (int& id){
+    while ((id.peek() = '\n' && id.peek() = EOF) || cin.fail() || id.length<8 || id.length <8 ){
+        try{
+throw runtime_error ("[The inserted id is invalid]");}
+catch (exception & err){
+    cerr<< err.what()<<endl;
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+    cerr<<"Insert new valid id: ";
+    cin>>id; 
+}
+}
+
+
+
+//could create 2 var which will store the same id and when just compare if one != to the last id
+
+
 
 
 
@@ -165,8 +209,17 @@ cerr<<"[Failed to open the file to insert all info messages]"<<endl;
    }
 
 //--------------------------------------------------------------------------------------
+//How each employee has to look like?
+struct employees {
+    int score;
+    int id;
+    string department;
+    string namesurn;
+};
 
 int main() {
+
+
 int maxlimit=10;
 cout<<"Wich system evaluating you prefer to use?"<< endl;
 cout<< "For 1-10 write A. For 1-100 write B"<< endl;
@@ -233,8 +286,35 @@ int score;
 int employecount=0; 
 
 cout<<"Enter, how many employees do you want to evaluate? ";
+
 cin>>employecount; //if user insert
 employecount = checkuserinput(employecount);
+
+
+
+
+/*
+int score;
+    int id;
+    string department;
+    string namesurn;
+*/
+
+
+vector<employees> employscore (employecount);
+for ( int i = 0; i<employescore; i++){ //now employscore has the needed amount of obj - of needed empl
+
+    cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;
+int scores;
+cin>>scores[i].score; 
+scores[i].score = checkscore (scores[i].score, maxlimit); 
+
+
+
+}
+
+
+
 vector<int> emplscore (employecount);
 
 
