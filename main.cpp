@@ -70,20 +70,19 @@ return check;
 }
 
 
-/* TRY TO RECREATE THE checkscore but including struct's feature
-
 
 vector<employees> employscore (employecount);
 for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
 //stored inside the vector to which we can access by using the index-based system
 
     cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
-int scores; 
-cin>>scores[i].score; 
-scores[i].score = checkscore (scores[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
+cin>>employscore[i].score; 
+employscore[i].score = checkscore (employscore[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
 
  cout<<"Insert the id for -" << i+1 <<"- employee." <<endl; "
-int id; //each id can have max 8 digits  
+//each id can have max 8 digits  
+cin>>employscore[i].id;
+employscore[i].id = 
 
 }
 
@@ -109,6 +108,8 @@ return cscore;
 }
 
 
+
+//I HAVE TO MAKE IT RANDOM?  OR JUST MAKE SO THE NEW ID != TO THE PREVIOUSLY INSERTED ONE
 int idcheck (int& id){
     while ((id.peek() = '\n' && id.peek() = EOF) || cin.fail() || id.length<8 || id.length <8 ){
         try{
