@@ -79,29 +79,35 @@ vector<employees> employscore (employecount);
 for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
 //stored inside the vector to which we can access by using the index-based system
 
-    cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
+cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
 cin>>employscore[i].score; 
 employscore[i].score = checkscore (employscore[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
 
- cout<<"Insert the id for -" << i+1 <<"- employee." <<endl; 
+
+cout<<"Insert the id for -"<< i+1 <<"- employee." <<endl; 
 //each id can have max 8 digits  
 cin>>employscore[i].id;
 employscore[i].id = idcheck(employscore[i].id);
 
 
-cout<<"Insert the -"<<i+1<<"- employe's department"<<endl;
+cout<<"Insert the department for -"<< i+1 <<"- employee." <<endl; 
 cin>>emplscore[i].department;
 emplscore[i].department = checkdatatypes(emplscore[i].department);
-}
- 
-cout<<"Insert the Name and Surname for this -"<<i+1<<"- employee."<<endl;
-getline(cin, emplscore[i].namesurn); //eveything has to be alright with the getline only because we previusly managed the situation where the user's input can contain junk wich will leftover in the inputting buffer, affecting the getline
 
 
+cout<<"Insert the Name for -"<<i+1<<"- employee."<<endl;
+cin>>emplscore[i].name;
+emplscore[i].name = checkdatatypes (emplscore[i].name);
 
 
+cout<<"Insert the Surname for -"<<i+1<<"- employee."<<endl;
+cin.emplscore[i].surname;
+emplscore[i].surname = checkdatatypes (emplscore[i].surname); }
+
+//the reason why i preffered to separate the name and surname instead of using the getline is that, it would be more flexible if we would liek to search for a certain name or implement another features
 
 
+//add the thing with the invlid department, like the user has options or to select or to write - overwise we cannot calculate dep inccorect
 
 
 
@@ -230,7 +236,8 @@ struct employees {
     int score;
     int id;
     string department;
-    string namesurn;
+    string name;
+    string surname;
 };
 
 int main() {
