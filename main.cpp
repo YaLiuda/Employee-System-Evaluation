@@ -71,6 +71,10 @@ return check;
 
 
 
+
+
+
+
 vector<employees> employscore (employecount);
 for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
 //stored inside the vector to which we can access by using the index-based system
@@ -79,20 +83,28 @@ for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed am
 cin>>employscore[i].score; 
 employscore[i].score = checkscore (employscore[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
 
- cout<<"Insert the id for -" << i+1 <<"- employee." <<endl; "
+ cout<<"Insert the id for -" << i+1 <<"- employee." <<endl; 
 //each id can have max 8 digits  
 cin>>employscore[i].id;
-employscore[i].id = 
+employscore[i].id = idcheck(employscore[i].id);
 
+
+cout<<"Insert the -"<<i+1<<"- employe's department"<<endl;
+cin>>emplscore[i].department;
+emplscore[i].department = checkdatatypes(emplscore[i].department);
 }
+ 
+cout<<"Insert the Name and Surname for this -"<<i+1<<"- employee."<<endl;
+getline(cin, emplscore[i].namesurn); //eveything has to be alright with the getline only because we previusly managed the situation where the user's input can contain junk wich will leftover in the inputting buffer, affecting the getline
 
 
-    string department;
-    string namesurn;
-};
 
 
-*/
+
+
+
+
+
 
 //since score (from struct) is already an int, subsq it will be automatically assigned into the cscore variable
 int checkscore (int& cscore, int maxlimit){
@@ -106,6 +118,8 @@ cin.ignore(numeric_limits<streamsize>::max(),'\n');
 cin>>cscore;}
 return cscore;
 }
+
+
 
 
 
@@ -126,7 +140,8 @@ catch (exception & err){
 
 
 
-//could create 2 var which will store the same id and when just compare if one != to the last id
+
+
 
 
 
@@ -294,12 +309,8 @@ employecount = checkuserinput(employecount);
 
 
 
-/*
-int score;
-    int id;
-    string department;
-    string namesurn;
-*/
+
+
 
 
 vector<employees> employscore (employecount);
