@@ -71,47 +71,6 @@ return check;
 
 
 
-
-
-
-
-vector<employees> employscore (employecount);
-for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
-//stored inside the vector to which we can access by using the index-based system
-
-cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
-cin>>employscore[i].score; 
-employscore[i].score = checkscore (employscore[i].score, maxlimit);      //writing scores[i].score = funct()  we are already saying that this variable will be = function's return
-
-
-cout<<"Insert the id for -"<< i+1 <<"- employee." <<endl; 
-//each id can have max 8 digits  
-cin>>employscore[i].id;
-employscore[i].id = idcheck(employscore[i].id);
-
-
-cout<<"Insert the department for -"<< i+1 <<"- employee." <<endl; 
-cin>>emplscore[i].department;
-emplscore[i].department = checkdatatypes(emplscore[i].department);
-
-
-cout<<"Insert the Name for -"<<i+1<<"- employee."<<endl;
-cin>>emplscore[i].name;
-emplscore[i].name = checkdatatypes (emplscore[i].name);
-
-
-cout<<"Insert the Surname for -"<<i+1<<"- employee."<<endl;
-cin.emplscore[i].surname;
-emplscore[i].surname = checkdatatypes (emplscore[i].surname); }
-
-//the reason why i preffered to separate the name and surname instead of using the getline is that, it would be more flexible if we would liek to search for a certain name or implement another features
-
-
-//add the thing with the invlid department, like the user has options or to select or to write - overwise we cannot calculate dep inccorect
-
-
-
-
 //since score (from struct) is already an int, subsq it will be automatically assigned into the cscore variable
 int checkscore (int& cscore, int maxlimit){
 while ((cin.peek() != '\n' && cin.peek() != EOF) || cscore>maxlimit || cscore < 0 || cin.fail()){
@@ -127,8 +86,6 @@ return cscore;
 
 
 
-
-
 //I HAVE TO MAKE IT RANDOM?  OR JUST MAKE SO THE NEW ID != TO THE PREVIOUSLY INSERTED ONE
 int idcheck (int& id){
     while ((id.peek() = '\n' && id.peek() = EOF) || cin.fail() || id.length<8 || id.length <8 ){
@@ -141,15 +98,8 @@ catch (exception & err){
 }
     cerr<<"Insert new valid id: ";
     cin>>id; 
+} return id;
 }
-}
-
-
-
-
-
-
-
 
 
 
@@ -186,7 +136,6 @@ cout <<"--"<<"Maximum score: "<<"--"<<*max<<endl;
 cout <<"--"<< "Minimum score: " <<"--"<<*min<<endl;
 cout <<"--"<< "Average score: " <<"--"<<average<<endl;
 cout <<"--"<< "Employes whose score is more than average: " <<"--"<<emplScoreMore<<endl;
-
 
 
 ofstream tofile("tofile.txt");
@@ -243,44 +192,86 @@ struct employees {
 int main() {
 
 
+
+int employecount=0; 
+cout<<"Enter, how many employees do you want to evaluate? ";
+cin>>employecount;
+employecount = checkuserinput(employecount);
+
+
+
+
 int maxlimit=10;
 cout<<"Wich system evaluating you prefer to use?"<< endl;
 cout<< "For 1-10 write A. For 1-100 write B"<< endl;
-  
-/*SCENARIO 1
-(then the data type of a vaiable is char ---> no need for the cin fail function) 
 
-
-char anser;
-cin>>anwer;
-while(anwer!='a' && anwer != 'A' && anwer != 'B' && anwer != 'b'){
+char answer;
+cin>>answer;
+while(answer!='a' && answer != 'A' && answer != 'B' && answer != 'b'){
 try{ 
 throw runtime_error ("User's input is invalid");}
-catch (const & exception err){
+catch (const & exception err){ //no need for cin.fail, since its dt is char -> no need for cin.clear() to wake up the cin
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
 cerr<<err.what()<<endl;
-} cin>>anwer;} 
+} cerr<<"To use valid evaluating system, insert A/a, for 1-10. OR insert B/b, for 1-100."<<endl; 
+cin>>asnwer;} 
 
-
-if(anwer=='A' || anwer=='a'){
+if(answer=='A' || answer=='a'){
 maxlimit=10; 
 }
-else if(anwer=='B' || anwer=='b'){
+else if(answer=='B' || answer=='b'){
 maxlimit=100;}     
 
-while(cin.fail() || (anwer != 'a' && anwer !='A' && anwer !='b' 
-&& anwer !='B')){
-    cin.clear();
-    cin.ignore(numeric_limits<streamsize>::max(),'\n');
-cout<<"Your inserted value is invalid. Please, input the new one A (a) /OR/ B (b).  "<<endl;
-cin>>anwer; //now its of correct data type  
+
+
+
+vector<employees> employscore (employecount);
+
+for ( int i = 0; i<employscore.size(); i++){ //now employscore has the needed amount of obj 
+//stored inside the vector to which we can access by using the index-based system
+
+cout<<"Insert the score for -" << i+1 <<"- employee." <<endl;  //for each employee
+cin>>employscore[i].score; 
+employscore[i].score = checkscore (employscore[i].score, maxlimit);   
+
+
+cout<<"Insert the id for -"<< i+1 <<"- employee." <<endl; 
+cin>>employscore[i].id;
+employscore[i].id = idcheck(employscore[i].id);
+
+//doing the thing with depart so we can as then further showcase the scores separately 
+cout<<"Insert the department for -"<< i+1 <<"- employee." <<endl; 
+cin>>employscore[i].department;
+employscore[i].department = checkdatatypes(employscore[i].department);
+
+
+cout<<"Insert the Name for -"<<i+1<<"- employee."<<endl;
+cin>>employscore[i].name;
+employscore[i].name = checkdatatypes (employscore[i].name);
+
+
+cout<<"Insert the Surname for -"<<i+1<<"- employee."<<endl;
+cin>>employscore[i].surname;
+employscore[i].surname = checkdatatypes (employscore[i].surname); }
+
+      
+//SHOWCASING THE INSERTED VALUES 
+cout<<"|   id   | department | Name | Surname |"<<endl;
+cout<<"----------------------------------------"<<endl;
+for(int i; i<employscore.size(); i++){
+cout<<"|"<<employscore[i].id<<"|"<<employscore[i].department<<"|"<< employscore[i].name <<"|"<< employscore[i].surname <<endl;
+cout<<"----------------------------------------"<<endl;
 }
 
-if(anwer=='A' || anwer=='a'){
-maxlimit=10; 
-}
-else if(anwer=='B' || anwer=='b'){
-maxlimit=100;}     
 
+
+
+
+
+
+    int maxlimit=10;
+cout<<"Wich system evaluating you prefer to use?"<< endl;
+cout<< "For 1-10 write A. For 1-100 write B"<< endl;
 
 
 //if i write here ||, subsequently if the one of them is gonna be or true || true OR true||false  -> 
@@ -317,9 +308,6 @@ employecount = checkuserinput(employecount);
 
 
 
-
-
-
 vector<employees> employscore (employecount);
 for ( int i = 0; i<employescore; i++){ //now employscore has the needed amount of obj - of needed empl
 
@@ -330,20 +318,6 @@ scores[i].score = checkscore (scores[i].score, maxlimit);
 
 
 
-}
-
-
-
-vector<int> emplscore (employecount);
-
-
-for(int i=0; i<emplscore.size(); i++) {
-cout<<"Input the score for - "<<i+1<<" employee: ";
-cin>>score;
-
-score = checkscore(score, maxlimit);
-emplscore.at(i) = score; }
- 
 //1)provide all the operations with alredy existing scores
 int Vmax, Vmin;
 vector<int> sortedscores = emplscore; //vector to store sorted order
@@ -464,7 +438,7 @@ emplscore[em-1] = newscore;
 
 //---the uptade of all operations previously implemented 
 cerr<<endl;
-cerr<<"[The new changes were applied -> uptaded results in files]"<<emdl;
+cerr<<"[The new changes were applied -> uptaded results in files]"<<endl;
 change(emplscore, &Vmax, &Vmin); //called the funct with uptaded el
 atoplist(emplscore); //it will have the uptaded el? yes since we changed the value of one el from the vector
 checkforLOG(); //it doesn't influence to the op, but it would be better if the log results would be uptaded as well 
